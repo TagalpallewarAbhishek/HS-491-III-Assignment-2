@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forces of Attraction: 30 Stories on the Mechanics of the Heart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1a1a; --ink-muted: #555; --ink-faint: #888;
+    --border: #d4c9b8; --accent: #b5451b; --bg: #faf8f4;
+    --chapter-bg: #1a1a1a;
+    --serif: 'Playfair Display', Georgia, serif;
+    --body: 'Source Serif 4', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.7; }
+
+  .topbar { border-bottom: 3px solid var(--accent); padding: 10px 0; background: var(--ink); }
+  .topbar-inner { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 18px; }
+  .topbar-label { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: #fff; opacity: 0.7; }
+  .topbar-tag { background: var(--accent); color: #fff; font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; border-radius: 2px; }
+
+  .hero { max-width: 760px; margin: 0 auto; padding: 60px 24px 40px; border-bottom: 1px solid var(--border); }
+  .hero-kicker { font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+  .hero h1 { font-family: var(--serif); font-size: clamp(36px, 6vw, 64px); font-weight: 900; line-height: 1.05; color: var(--ink); margin-bottom: 24px; }
+  .hero-subtitle { font-family: var(--serif); font-size: 20px; font-style: italic; font-weight: 300; color: var(--ink-muted); margin-bottom: 28px; line-height: 1.5; }
+  .hero-meta { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-family: var(--sans); font-size: 13px; color: var(--ink-muted); flex-wrap: wrap; }
+  .hero-meta .author { font-weight: 500; color: var(--ink); }
+  .hero-meta .dot { color: var(--border); }
+
+  .intro { max-width: 760px; margin: 0 auto; padding: 40px 24px 0; }
+  .intro p { font-size: 19px; line-height: 1.75; color: var(--ink); margin-bottom: 20px; font-weight: 300; }
+  .intro p:first-child::first-letter { font-family: var(--serif); font-size: 72px; font-weight: 900; line-height: 0.8; float: left; margin: 8px 10px 0 0; color: var(--accent); }
+
+  .chapter-header { max-width: 760px; margin: 64px auto 0; padding: 0 24px; }
+  .chapter-header-inner { background: var(--chapter-bg); color: #fff; padding: 32px 36px; position: relative; overflow: hidden; }
+  .chapter-header-inner::before { content: ''; position: absolute; top: 0; right: 0; width: 120px; height: 100%; background: var(--accent); opacity: 0.15; }
+  .chapter-number { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .chapter-title { font-family: var(--serif); font-size: 28px; font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
+  .chapter-desc { font-family: var(--sans); font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.6; max-width: 480px; }
+
+  .stories { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  .story { padding: 36px 0; border-bottom: 1px solid var(--border); }
+  .story:last-child { border-bottom: none; }
+  .story-body { display: flex; gap: 28px; align-items: flex-start; }
+  .story-text { flex: 1; min-width: 0; }
+
+  .story-cover {
+    width: 110px; flex-shrink: 0; border-radius: 3px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    position: relative; background: #1a1a1a;
+    min-height: 80px; max-height: 280px;
+  }
+  .story-cover img {
+    width: 100%; height: auto; display: block;
+    background: #1a1a1a;
+  }
+  .cover-fallback {
+    position: absolute; inset: 0;
+    display: none; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 10px; text-align: center;
+    background: linear-gradient(145deg, #2c2c2c, #1a1a1a);
+    border-left: 4px solid var(--accent);
+  }
+  .cover-fallback .fb-title {
+    font-family: var(--serif); font-size: 10px; font-style: italic;
+    color: #fff; line-height: 1.4; margin-bottom: 6px;
+  }
+  .cover-fallback .fb-author {
+    font-family: var(--sans); font-size: 9px;
+    color: rgba(255,255,255,0.45); letter-spacing: 0.05em;
+  }
+
+  .story-number { font-family: var(--serif); font-size: 36px; font-weight: 900; color: var(--border); line-height: 1; margin-bottom: 10px; }
+  .story-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+  .force-tag { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 3px 9px; border-radius: 2px; }
+  .force-name { font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .story h3 { font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--ink); margin-bottom: 4px; font-style: italic; }
+  .story-author { font-family: var(--sans); font-size: 13px; color: var(--ink-faint); margin-bottom: 12px; }
+  .story p { font-size: 17px; line-height: 1.72; color: var(--ink); font-weight: 300; }
+
+  .pull-quote { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+  .pull-quote blockquote { border-left: 4px solid var(--accent); padding: 8px 0 8px 28px; font-family: var(--serif); font-size: 26px; font-style: italic; font-weight: 400; line-height: 1.4; color: var(--ink); }
+
+  .closing { max-width: 760px; margin: 0 auto; padding: 48px 24px 0; border-top: 3px solid var(--ink); }
+  .closing p { font-size: 18px; line-height: 1.75; font-weight: 300; }
+
+  .references { max-width: 760px; margin: 40px auto 0; padding: 40px 24px 80px; border-top: 1px solid var(--border); }
+  .references h2 { font-family: var(--serif); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .ref-sub { font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; display: block; }
+  .ref-list { display: grid; gap: 6px; }
+  .ref-list p { font-family: var(--sans); font-size: 13px; color: var(--ink-muted); line-height: 1.6; }
+  .ref-list strong { color: var(--ink); font-weight: 500; }
+  .ref-list a { color: var(--accent); text-decoration: none; word-break: break-all; }
+  .ref-list a:hover { text-decoration: underline; }
+
+  .hero-top {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 24px;
+  }
+  .hero-top-text { flex: 1; min-width: 0; }
+  .hero-image {
+    flex-shrink: 0;
+    width: 160px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hero-image:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+  }
+  .hero-image img { width: 100%; height: auto; display: block; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 32px; }
+    .hero-top { flex-direction: column; }
+    .hero-image { width: 120px; }
+    .story-cover { width: 85px; }
+    .pull-quote blockquote { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-label">Books &amp; Literature</span>
+    <span class="topbar-tag">Reading List</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-top">
+    <div class="hero-top-text">
+      <div class="hero-kicker">An Engineer's Field Guide to Connection</div>
+      <h1>Forces of Attraction: 30 Stories on the Mechanics of the Heart</h1>
+    </div>
+    <div class="hero-image">
+      <img src="ai-gen.png" alt="Forces of Attraction cover illustration">
+    </div>
+  </div>
+  <div class="hero-meta">
+    <span class="author">A Second-Year Mechanical Engineering Student</span>
+    <span class="dot">·</span><span>30 short stories</span>
+    <span class="dot">·</span><span>Reading list</span>
+  </div>
+</header>
+
+<section class="intro">
+  <p>As a second-year mechanical engineering student, I spend my days analyzing how forces act on structures — calculating stress, strain, and equilibrium. However, the most complex structure isn't made of steel; it's the human heart.</p>
+  <p>In this reading list, I've explored 30 short stories that act as a "stress test" for human connection. From the quiet endurance of long-term devotion to the sudden impact of a first kiss, these are the stories that show us how love is the ultimate engineering feat.</p>
+</section>
+
+<!-- CHAPTER 1 -->
+<div class="chapter-header">
+  <div class="chapter-header-inner">
+    <div class="chapter-number">Chapter One</div>
+    <div class="chapter-title">Initial Conditions<br><em style="font-weight:300;font-size:22px;">The Spark</em></div>
+    <p class="chapter-desc">In engineering, every system begins with a set of initial conditions. These stories look at the moment two lives first intersect.</p>
+  </div>
+</div>
+
+<div class="stories">
+
+  <div class="story">
+    <div class="story-number">01</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Selfless Sacrifice</span></div>
+        <h3>The Gift of the Magi</h3>
+        <div class="story-author">O. Henry</div>
+        <p>A young couple with very little money secretly sells their most prized possessions to buy Christmas gifts for each other. It is a timeless study of how love is often measured by what we are willing to lose, rather than what we gain.</p>
+      </div>
+      <div class="story-cover">
+        <img src="gift.webp" alt="The Gift of the Magi" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Gift of the Magi</div><div class="fb-author">O. Henry</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">02</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Idealized Infatuation</span></div>
+        <h3>Araby</h3>
+        <div class="story-author">James Joyce</div>
+        <p>A young boy in Dublin becomes obsessed with a friend's sister and promises to bring her a gift from a bazaar. The story captures the moment the "imaginary" force of romance hits the "friction" of the real world.</p>
+      </div>
+      <div class="story-cover">
+        <img src="Araby-20220608062054-500x500.jpg" alt="Araby" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Araby</div><div class="fb-author">James Joyce</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">03</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Random Interaction</span></div>
+        <h3>The Kiss</h3>
+        <div class="story-author">Anton Chekhov</div>
+        <p>A shy soldier is accidentally kissed in a pitch-black room by a stranger. This tiny, accidental "signal" creates a massive internal shift in his life, showing how easily the human mind can engineer a whole romance from a single moment.</p>
+      </div>
+      <div class="story-cover">
+        <img src="image.png" alt="The Kiss" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Kiss</div><div class="fb-author">Anton Chekhov</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">04</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Competitive Tension</span></div>
+        <h3>Roman Fever</h3>
+        <div class="story-author">Edith Wharton</div>
+        <p>Two women sit in the sun in Rome, reflecting on a shared romantic history. As the conversation unfolds, they reveal "stress fractures" in their friendship caused by a betrayal that happened decades ago.</p>
+      </div>
+      <div class="story-cover">
+        <img src="71W1KzHutcL._AC_UF1000,1000_QL80_.jpg" alt="Roman Fever" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Roman Fever</div><div class="fb-author">Edith Wharton</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">05</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Sensory Connection</span></div>
+        <h3>Cathedral</h3>
+        <div class="story-author">Raymond Carver</div>
+        <p>A man is initially uncomfortable when his wife's blind friend comes to visit. Through a shared drawing of a cathedral, they experience a "moment of contact" that bypasses sight and logic entirely.</p>
+      </div>
+      <div class="story-cover">
+        <img src="carver.jpg" alt="Cathedral" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Cathedral</div><div class="fb-author">Raymond Carver</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CHAPTER 2 -->
+<div class="chapter-header">
+  <div class="chapter-header-inner">
+    <div class="chapter-number">Chapter Two</div>
+    <div class="chapter-title">Tension and Compression<br><em style="font-weight:300;font-size:22px;">The Struggle</em></div>
+    <p class="chapter-desc">Materials are tested by pushing and pulling. These stories explore the pressures of society, distance, and time.</p>
+  </div>
+</div>
+
+<div class="stories">
+
+  <div class="story">
+    <div class="story-number">06</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Stress</span><span class="force-name">Social Constraints</span></div>
+        <h3>The Lady with the Dog</h3>
+        <div class="story-author">Anton Chekhov</div>
+        <p>A man and woman, both married to others, meet in a seaside town. What starts as a simple affair turns into a deep, heavy love that they must carry in secret against the world's expectations.</p>
+      </div>
+      <div class="story-cover">
+        <img src="hqdefault.jpg" alt="The Lady with the Dog" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Lady with the Dog</div><div class="fb-author">Anton Chekhov</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">07</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Compression</span><span class="force-name">Grief and Silence</span></div>
+        <h3>A Temporary Matter</h3>
+        <div class="story-author">Jhumpa Lahiri</div>
+        <p>A couple mourning a lost child uses a series of nightly power outages to tell each other the truth. The darkness acts as a safe house where they can finally be honest, even if the truth breaks the bond.</p>
+      </div>
+      <div class="story-cover">
+        <img src="images.jpg" alt="Interpreter of Maladies" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">A Temporary Matter</div><div class="fb-author">Jhumpa Lahiri</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">08</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Tension</span><span class="force-name">Cultural Resistance</span></div>
+        <h3>Brokeback Mountain</h3>
+        <div class="story-author">Annie Proulx</div>
+        <p>Two men find a connection in the Wyoming wilderness that they cannot sustain in the "real world." It is a tragic look at a force that is incredibly strong but lacks the "support structure" to survive in public.</p>
+      </div>
+      <div class="story-cover">
+        <img src="81+mqqRMbkL._AC_UF1000,1000_QL80_.jpg" alt="Brokeback Mountain" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Brokeback Mountain</div><div class="fb-author">Annie Proulx</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">09</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">Point of Failure</span><span class="force-name">Pride and Prejudice</span></div>
+        <h3>Désirée's Baby</h3>
+        <div class="story-author">Kate Chopin</div>
+        <p>A man's love for his wife is destroyed by his own obsession with social standing. It serves as a warning that even the strongest attraction can be shattered by internal "flaws" in character.</p>
+      </div>
+      <div class="story-cover">
+        <img src="817v4B7k20L._UF1000,1000_QL80_.jpg" alt="Desiree's Baby" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Désirée's Baby</div><div class="fb-author">Kate Chopin</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">10</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Distortion</span><span class="force-name">Materialism</span></div>
+        <h3>The Necklace</h3>
+        <div class="story-author">Guy de Maupassant</div>
+        <p>A woman's desire for a "romantic" lifestyle leads to a mistake that forces her into a decade of hard labor. It's a tragic study of how the pursuit of an image can destroy the reality of love.</p>
+      </div>
+      <div class="story-cover">
+        <img src="The-Necklace-by-Guy-de-Maupassant-–-Short-English-Stories-PDF.png" alt="The Necklace" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Necklace</div><div class="fb-author">Guy de Maupassant</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="pull-quote">
+  <blockquote>If we can build bridges that span miles, we must also learn to build connections that span the distance between two hearts.</blockquote>
+</div>
+
+<!-- CHAPTER 3 -->
+<div class="chapter-header">
+  <div class="chapter-header-inner">
+    <div class="chapter-number">Chapter Three</div>
+    <div class="chapter-title">Enduring Loads<br><em style="font-weight:300;font-size:22px;">Long-Term Devotion</em></div>
+    <p class="chapter-desc">These stories look at the "fatigue life" of relationships — how they survive over the long haul.</p>
+  </div>
+</div>
+
+<div class="stories">
+
+  <div class="story">
+    <div class="story-number">11</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Emotional Residue</span></div>
+        <h3>The Dead</h3>
+        <div class="story-author">James Joyce</div>
+        <p>A man at a holiday party realizes his wife's heart still holds a place for a boy who loved her long ago. It is a beautiful, snowy meditation on the "ghosts" that live within our romantic lives and how the past influences the present.</p>
+      </div>
+      <div class="story-cover">
+        <img src="images (1).jpg" alt="Dubliners" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Dead</div><div class="fb-author">James Joyce</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">12</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Kinetic Sacrifice</span></div>
+        <h3>The Nightingale and the Rose</h3>
+        <div class="story-author">Oscar Wilde</div>
+        <p>A bird gives its life-blood to create a red rose for a student in love, only to see the rose discarded. It explores the high "cost of production" for true love versus shallow, fleeting infatuation.</p>
+      </div>
+      <div class="story-cover">
+        <img src="images (2).jpg" alt="The Happy Prince and Other Tales" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Nightingale and the Rose</div><div class="fb-author">Oscar Wilde</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">13</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Tactile Longing</span></div>
+        <h3>Silk</h3>
+        <div class="story-author">Alessandro Baricco</div>
+        <p>A 19th-century merchant becomes obsessed with a woman in Japan he can never speak to. The story is as delicate and shimmering as the fabric itself, focusing on the "texture" of a silent, distant attraction.</p>
+      </div>
+      <div class="story-cover">
+        <img src="images (3).jpg" alt="Silk" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Silk</div><div class="fb-author">Alessandro Baricco</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">14</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Simulated Heroics</span></div>
+        <h3>The Secret Life of Walter Mitty</h3>
+        <div class="story-author">James Thurber</div>
+        <p>A man uses heroic daydreams to find the excitement his quiet marriage lacks. It shows how we often use imagination to "reinforce" a romantic life that feels too small for our ambitions.</p>
+      </div>
+      <div class="story-cover">
+        <img src="81Y6pHbsxvL._AC_UF1000,1000_QL80_.jpg" alt="Walter Mitty" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Secret Life of Walter Mitty</div><div class="fb-author">James Thurber</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">15</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Mundane Magnetism</span></div>
+        <h3>Orientation</h3>
+        <div class="story-author">Daniel Orozco</div>
+        <p>A surreal tour of an office reveals the hidden romantic tragedies and obsessions of the people in the cubicles next to us, proving that every workplace has its own secret emotional map.</p>
+      </div>
+      <div class="story-cover">
+        <img src="maxresdefault.jpg" alt="Orientation" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Orientation</div><div class="fb-author">Daniel Orozco</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">16</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Structural Decay</span></div>
+        <h3>The Bear Came Over the Mountain</h3>
+        <div class="story-author">Alice Munro</div>
+        <p>As a woman's memory fades due to Alzheimer's, she begins a new "romance" in her nursing home. Her husband must navigate the painful stress of staying loyal to a woman who no longer remembers their shared history.</p>
+      </div>
+      <div class="story-cover">
+        <img src="605-Bear-Came-Over-the-Mountain.png" alt="Hateship Friendship" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Bear Came Over the Mountain</div><div class="fb-author">Alice Munro</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">17</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Static Inertia</span></div>
+        <h3>A Rose for Emily</h3>
+        <div class="story-author">William Faulkner</div>
+        <p>Miss Emily Grierson refuses to let time or death change her world. When the man she loves tries to leave, she takes a horrific, desperate measure to ensure he stays with her forever in a state of frozen time.</p>
+      </div>
+      <div class="story-cover">
+        <img src="0_kCuTN2Yl0IVR6zH9.jpg" alt="A Rose for Emily" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">A Rose for Emily</div><div class="fb-author">William Faulkner</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">18</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Resilient Belief</span></div>
+        <h3>Gimpel the Fool</h3>
+        <div class="story-author">Isaac Bashevis Singer</div>
+        <p>Gimpel is a man who is constantly betrayed by his wife, yet he chooses to believe her anyway. He acts as a "dampener" — absorbing the shocks of betrayal with a faith that he considers the highest form of love.</p>
+      </div>
+      <div class="story-cover">
+        <img src="Screenshot 2026-02-28 013614.png" alt="Gimpel the Fool" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Gimpel the Fool</div><div class="fb-author">Isaac Bashevis Singer</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">19</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Tangential Freedom</span></div>
+        <h3>Good Advice is Rarer than Rubies</h3>
+        <div class="story-author">Salman Rushdie</div>
+        <p>A woman seeking to join her husband abroad realizes she prefers her own independence over a distant marriage. It explores the moment a romantic obligation is outweighed by the force of self-discovery.</p>
+      </div>
+      <div class="story-cover">
+        <img src="hqdefault (1).jpg" alt="East West" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Good Advice is Rarer than Rubies</div><div class="fb-author">Salman Rushdie</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">20</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Sudden Release</span></div>
+        <h3>The Story of an Hour</h3>
+        <div class="story-author">Kate Chopin</div>
+        <p>Upon hearing of her husband's death, a woman experiences a brief, shocking joy as she realizes she is finally free to live for herself, revealing the hidden "internal pressure" of a stifling marriage.</p>
+      </div>
+      <div class="story-cover">
+        <img src="hqdefault (2).jpg" alt="The Story of an Hour" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Story of an Hour</div><div class="fb-author">Kate Chopin</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">21</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Optical Illusion</span></div>
+        <h3>Sexy</h3>
+        <div class="story-author">Jhumpa Lahiri</div>
+        <p>A young woman begins an affair, mesmerized by the feeling of being "sexy." However, she soon realizes that her romantic "spark" is actually a destructive force causing invisible damage to a family she doesn't know.</p>
+      </div>
+      <div class="story-cover">
+        <img src="Screenshot 2026-02-28 013905.png" alt="Interpreter of Maladies" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Sexy</div><div class="fb-author">Jhumpa Lahiri</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">22</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Gradual Erosion</span></div>
+        <h3>The Swimmer</h3>
+        <div class="story-author">John Cheever</div>
+        <p>A man's journey through neighborhood pools reveals the slow disintegration of his social standing and marriage, showing how the structures of romance can wash away while we aren't looking.</p>
+      </div>
+      <div class="story-cover">
+        <img src="0_kSdU6ZcMq8TZYG5o.png" alt="Stories of John Cheever" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Swimmer</div><div class="fb-author">John Cheever</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">23</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Repulsive Charge</span></div>
+        <h3>A Dill Pickle</h3>
+        <div class="story-author">Katherine Mansfield</div>
+        <p>Two former lovers meet after years apart and realize that the same personality clashes that broke them originally are still present, proving that some particles are simply destined to repel.</p>
+      </div>
+      <div class="story-cover">
+        <img src="William-Strang-Bank-Holiday-1912_compressed.jpg" alt="Bliss" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">A Dill Pickle</div><div class="fb-author">Katherine Mansfield</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">24</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Parallel Probabilities</span></div>
+        <h3>The Garden of Forking Paths</h3>
+        <div class="story-author">Jorge Luis Borges</div>
+        <p>A spy story that serves as a philosophical look at the "multiverse" of choices in love and duty — the paths taken and those forever left unchosen.</p>
+      </div>
+      <div class="story-cover">
+        <img src="images (4).jpg" alt="Ficciones" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Garden of Forking Paths</div><div class="fb-author">Jorge Luis Borges</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">25</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Gravitational Caste</span></div>
+        <h3>Dhowli</h3>
+        <div class="story-author">Mahasweta Devi</div>
+        <p>In a small Indian village, a young woman's attraction to a man from a higher caste is powerless against the massive, crushing weight of social hierarchy and tradition.</p>
+      </div>
+      <div class="story-cover">
+        <img src="images (5).jpg" alt="Breast Stories" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Dhowli</div><div class="fb-author">Mahasweta Devi</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">26</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Kinetic Heat</span></div>
+        <h3>What We Talk About When We Talk About Love</h3>
+        <div class="story-author">Raymond Carver</div>
+        <p>Four friends drink and debate the nature of love, realizing that it is like a gas — it fills whatever space you give it, but it is incredibly difficult to contain, measure, or define.</p>
+      </div>
+      <div class="story-cover">
+        <img src="images (6).jpg" alt="What We Talk About" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">What We Talk About When We Talk About Love</div><div class="fb-author">Raymond Carver</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">27</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Steady Equilibrium</span></div>
+        <h3>The Third and Final Continent</h3>
+        <div class="story-author">Jhumpa Lahiri</div>
+        <p>An immigrant slowly builds a life and a quiet, respectful love with his new bride through shared daily routines, proving that the strongest bonds are often built through consistency and time.</p>
+      </div>
+      <div class="story-cover">
+        <img src="third-final-final_1000.jpg" alt="Interpreter of Maladies" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Third and Final Continent</div><div class="fb-author">Jhumpa Lahiri</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">28</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Orbital Encounters</span></div>
+        <h3>Spring in Fialta</h3>
+        <div class="story-author">Vladimir Nabokov</div>
+        <p>A man repeatedly runs into a woman he loves across Europe, their lives briefly intersecting before spinning apart again, culminating in a final, tragic collision that halts their orbits.</p>
+      </div>
+      <div class="story-cover">
+        <img src="images (7).jpg" alt="Stories of Nabokov" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Spring in Fialta</div><div class="fb-author">Vladimir Nabokov</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">29</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Mechanical Pressure</span></div>
+        <h3>The Boarding House</h3>
+        <div class="story-author">James Joyce</div>
+        <p>A mother maneuvers a man into an obligatory marriage with her daughter to protect their reputation, showing how romance can be engineered by outside social forces.</p>
+      </div>
+      <div class="story-cover">
+        <img src="images (8).jpg" alt="Dubliners" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">The Boarding House</div><div class="fb-author">James Joyce</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="story">
+    <div class="story-number">30</div>
+    <div class="story-body">
+      <div class="story-text">
+        <div class="story-top"><span class="force-tag">The Force</span><span class="force-name">Atomic Bonds</span></div>
+        <h3>Symbols and Signs</h3>
+        <div class="story-author">Vladimir Nabokov</div>
+        <p>An elderly couple's devotion to their troubled son shows the "atomic bond" of a long-term marriage — a love that has moved past passion into a state of total, shared endurance.</p>
+      </div>
+      <div class="story-cover">
+        <img src="images (9).jpg" alt="Stories of Nabokov" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="cover-fallback"><div class="fb-title">Symbols and Signs</div><div class="fb-author">Vladimir Nabokov</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="closing">
+  <p>As I've analyzed these 30 stories, I've realized that being an engineer is more than just steel and circuits. It is about understanding the forces that hold things together. If we can build bridges that span miles, we must also learn to build connections that span the distance between two hearts.</p>
+</div>
+
+<div class="references">
+  <h2>References</h2>
+  <span class="ref-sub">Image Sources</span>
+  <div class="ref-list">
+    <p><strong>The Gift of the Magi</strong> by O. Henry — <a href="https://share.google/5uZShyXsBpvC2ZRPY" target="_blank">https://share.google/5uZShyXsBpvC2ZRPY</a></p>
+    <p><strong>Araby</strong> by James Joyce — <a href="https://share.google/K4zfHX8EdU3VoPh7A" target="_blank">https://share.google/K4zfHX8EdU3VoPh7A</a></p>
+    <p><strong>The Kiss</strong> by Anton Chekhov — <a href="https://share.google/T5nW8g332ooOnGTku" target="_blank">https://share.google/T5nW8g332ooOnGTku</a></p>
+    <p><strong>Roman Fever</strong> by Edith Wharton — <a href="https://share.google/d2E3zMtuZcxrUPATJ" target="_blank">https://share.google/d2E3zMtuZcxrUPATJ</a></p>
+    <p><strong>Cathedral</strong> by Raymond Carver — <a href="https://share.google/HVNh52IomCLORO8dx" target="_blank">https://share.google/HVNh52IomCLORO8dx</a></p>
+    <p><strong>The Lady with the Dog</strong> by Anton Chekhov — <a href="https://share.google/Rb6ptOk3Eg6OxIyDI" target="_blank">https://share.google/Rb6ptOk3Eg6OxIyDI</a></p>
+    <p><strong>A Temporary Matter</strong> by Jhumpa Lahiri — <a href="https://share.google/5OxrHVDgSQP1IK3Ym" target="_blank">https://share.google/5OxrHVDgSQP1IK3Ym</a></p>
+    <p><strong>Brokeback Mountain</strong> by Annie Proulx — <a href="https://share.google/h9oO69K0baLWIpIb6" target="_blank">https://share.google/h9oO69K0baLWIpIb6</a></p>
+    <p><strong>Desiree's Baby</strong> by Kate Chopin — <a href="https://share.google/fE7V4EI4Y2VXzoV8Z" target="_blank">https://share.google/fE7V4EI4Y2VXzoV8Z</a></p>
+    <p><strong>The Necklace</strong> by Guy de Maupassant — <a href="https://share.google/k3EpPt0OLWvh3rMnL" target="_blank">https://share.google/k3EpPt0OLWvh3rMnL</a></p>
+    <p><strong>The Dead</strong> by James Joyce — <a href="https://share.google/UvrIyWZr6isUbRVpN" target="_blank">https://share.google/UvrIyWZr6isUbRVpN</a></p>
+    <p><strong>The Nightingale and the Rose</strong> by Oscar Wilde — <a href="https://share.google/I7yKoTwRpBH6qmrcm" target="_blank">https://share.google/I7yKoTwRpBH6qmrcm</a></p>
+    <p><strong>Silk</strong> by Alessandro Baricco — <a href="https://share.google/6flFhmrp2oqonZoFj" target="_blank">https://share.google/6flFhmrp2oqonZoFj</a></p>
+    <p><strong>The Secret Life of Walter Mitty</strong> by James Thurber — <a href="https://share.google/UbU91LPHuuogpMxKm" target="_blank">https://share.google/UbU91LPHuuogpMxKm</a></p>
+    <p><strong>Orientation</strong> by Daniel Orozco — <a href="https://share.google/Qpevane95it3hJk5M" target="_blank">https://share.google/Qpevane95it3hJk5M</a></p>
+    <p><strong>The Bear Came Over the Mountain</strong> by Alice Munro — <a href="https://share.google/iTamWBMH2Rwit0ReS" target="_blank">https://share.google/iTamWBMH2Rwit0ReS</a></p>
+    <p><strong>A Rose for Emily</strong> by William Faulkner — <a href="https://share.google/CG8X19gjxl61T879w" target="_blank">https://share.google/CG8X19gjxl61T879w</a></p>
+    <p><strong>Gimpel the Fool</strong> by Isaac Bashevis Singer — <a href="https://share.google/gOEN65IQOws045HY3" target="_blank">https://share.google/gOEN65IQOws045HY3</a></p>
+    <p><strong>Good Advice is Rarer than Rubies</strong> by Salman Rushdie — <a href="https://share.google/hXMwuQ7cm1iW8CZbW" target="_blank">https://share.google/hXMwuQ7cm1iW8CZbW</a></p>
+    <p><strong>The Story of an Hour</strong> by Kate Chopin — <a href="https://share.google/vZcdi8IFp1KOXB5ZJ" target="_blank">https://share.google/vZcdi8IFp1KOXB5ZJ</a></p>
+    <p><strong>Sexy</strong> by Jhumpa Lahiri — <a href="https://share.google/aCBswybRVUkfZGDL3" target="_blank">https://share.google/aCBswybRVUkfZGDL3</a></p>
+    <p><strong>The Swimmer</strong> by John Cheever — <a href="https://share.google/s4k41KduvuodzVatz" target="_blank">https://share.google/s4k41KduvuodzVatz</a></p>
+    <p><strong>A Dill Pickle</strong> by Katherine Mansfield — <a href="https://share.google/6qSgEn3Yxk4BftbOi" target="_blank">https://share.google/6qSgEn3Yxk4BftbOi</a></p>
+    <p><strong>The Garden of Forking Paths</strong> by Jorge Luis Borges — <a href="https://share.google/4pHvJcmtE3UdjNhRU" target="_blank">https://share.google/4pHvJcmtE3UdjNhRU</a></p>
+    <p><strong>Dhowli</strong> by Mahasweta Devi — <a href="https://share.google/PUoEUNSURCbNHOJWY" target="_blank">https://share.google/PUoEUNSURCbNHOJWY</a></p>
+    <p><strong>What We Talk About When We Talk About Love</strong> by Raymond Carver — <a href="https://share.google/pCyEk7Q3v9jL1pGzr" target="_blank">https://share.google/pCyEk7Q3v9jL1pGzr</a></p>
+    <p><strong>The Third and Final Continent</strong> by Jhumpa Lahiri — <a href="https://share.google/4K9tk9lp6cNdXfGU8" target="_blank">https://share.google/4K9tk9lp6cNdXfGU8</a></p>
+    <p><strong>Spring in Fialta</strong> by Vladimir Nabokov — <a href="https://share.google/rUUey9C503JgfDmvt" target="_blank">https://share.google/rUUey9C503JgfDmvt</a></p>
+    <p><strong>The Boarding House</strong> by James Joyce — <a href="https://share.google/wA5Y8HVZzj1PnNbXa" target="_blank">https://share.google/wA5Y8HVZzj1PnNbXa</a></p>
+    <p><strong>Symbols and Signs</strong> by Vladimir Nabokov — <a href="https://share.google/OhMmUVP256AKnd50Q" target="_blank">https://share.google/OhMmUVP256AKnd50Q</a></p>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var imgs = document.querySelectorAll('.story-cover img');
+    imgs.forEach(function (img) {
+      function resize() {
+        if (!img.naturalWidth) return;
+        var cover = img.parentElement;
+        var w = cover.offsetWidth || 110;
+        var ratio = img.naturalHeight / img.naturalWidth;
+        var h = Math.round(w * ratio);
+        h = Math.max(80, Math.min(280, h));
+        cover.style.height = h + 'px';
+      }
+      if (img.complete && img.naturalWidth) {
+        resize();
+      } else {
+        img.addEventListener('load', resize);
+      }
+    });
+  });
+</script>
+</body>
+</html>
